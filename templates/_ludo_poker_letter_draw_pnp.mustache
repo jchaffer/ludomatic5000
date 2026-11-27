@@ -4,6 +4,27 @@
         <title>{{componentName}}</title>
         <link rel="stylesheet" href="{{ludo_styles}}"/>
         <link rel="stylesheet" href="{{component_styles}}"/>
+        <style>
+            /* Chrome takes the sheet size and margins from here, not from
+               the command line, so the pages must be described in css */
+            @page{
+                /* width and height are set as well as size, so that a
+                   project's own print stylesheet cannot resize the sheet
+                   that 'ludo draw' is producing */
+                size: letter portrait;
+                width: 8.5in;
+                height: 11in;
+                margin: 0;
+            }
+            html,body{
+                margin:0;
+            }
+            /* each .page div is already exactly one sheet; break after all
+               but the last one so that a stray pixel cannot spill over */
+            .mode-draw .page:not(:last-child){
+                break-after: page;
+            }
+        </style>
     </head>
     <body class="mode-{{mode}}">
         {{#pages}}

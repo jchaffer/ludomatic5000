@@ -2,6 +2,9 @@ doctype html
 html(lang="en")
     head
         title= componentName
+        //- single components are served from /row/N, so relative urls in the
+        //- component template need a base to resolve against
+        base(href="/")
         link(rel="stylesheet" href=ludo_styles)
         link(rel="stylesheet" href=component_styles)
         style.
